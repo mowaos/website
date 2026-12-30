@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>MO·WA OS: a workflow kernel for AI agents</title>
+<meta name="description" content="The agent proposes. The flow decides. A person approves. An open-source workflow kernel for AI agents, with a record anyone can replay.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MO·WA OS: a workflow kernel for AI agents">
+<meta property="og:description" content="The agent proposes. The flow decides. A person approves.">
+<meta property="og:url" content="https://mowaos.com/">
+<link rel="canonical" href="https://mowaos.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="name" href="./">MO·WA OS</a>
+    <nav aria-label="Main">
+      <a href="#demos">Demos</a>
+      <a href="#quick-start">Quick start</a>
+      <a href="#verify">Verify</a>
+      <a href="https://github.com/mowaos/mowa-kernel">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro">
+    <div class="wrap">
+      <h1><span>The agent proposes.</span> <span>The flow decides.</span> <span>A person approves.</span></h1>
+      <p class="lead">MO·WA OS is an open-source workflow kernel for AI agents. You define which moves are allowed and who may make them. Every decision is recorded, and anyone with the record can replay it.</p>
+      <p class="actions">
+        <a class="button main-button" href="https://mowaos.github.io/mowa-kernel/#guardrail">Try the guardrail demo</a>
+        <a class="button" href="https://github.com/mowaos/mowa-kernel">View on GitHub</a>
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-see">
+    <div class="wrap">
+      <h2 id="h-see">See it work in one command</h2>
+      <p>A scripted agent asks to use a tool. It gets blocked, tries to approve itself, and has to wait for a person. The record is then checked offline, and checked again after one fact is edited.</p>
+      <pre class="command" tabindex="0" aria-label="Command"><code>npx @mowaos/mcp try</code></pre>
+      <pre class="output" id="try-output" tabindex="0" aria-label="Example output, shortened"><code>agent   proposes a tool call: web_search "quarterly figures"
+kernel  blocked: the host's budget check says FAIL → blocked
+…
+agent   tries to approve its own call
+kernel  refused UNAUTHORIZED: an agent can propose, never approve.
+person  approves and confirms the tool call; receipt …
+…
+audit   PASS: 5 steps replayed on the kernel, every hash recomputed independently …
+audit   edit one fact in the file (step 1: budget FAIL → PASS): FAIL at step 1, 5 mismatch(es)</code></pre>
+      <p class="note">Output shortened. Needs Node 22.13 or later. No account or setup.</p>
+    </div>
+  </section>
+
+  <section id="demos" aria-labelledby="h-demos">
+    <div class="wrap">
+      <h2 id="h-demos">Try it in your browser</h2>
+      <p>These demos run the real kernel inside the page. Act as the agent or the person, step back through each decision, or tamper with one and watch the check fail.</p>
+      <ul class="demos">
+        <li>
+          <h3><a href="https://mowaos.github.io/mowa-kernel/#guardrail">Stop an agent approving itself</a></h3>
+          <p>A failed policy check blocks the agent’s tool call. When the agent tries to approve its own call, the kernel refuses.</p>
+        </li>
+        <li>
+          <h3><a href="https://mowaos.github.io/mowa-kernel/#approval">Approve, then confirm</a></h3>
+          <p>A person approves the request. The action then waits until someone confirms it.</p>
+        </li>
+        <li>
+          <h3><a href="https://mowaos.github.io/mowa-kernel/#coffee">Start with a coffee machine</a></h3>
+          <p>The simplest flow. When the water runs out, the machine calls a technician instead of failing.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="quick-start" aria-labelledby="h-start">
+    <div class="wrap">
+      <h2 id="h-start">Use it with your own agent</h2>
+
+      <h3>Any MCP client</h3>
+      <p>Add this to your client’s settings. It starts a local host with an example flow, where a person must approve a tool call.</p>
+      <pre class="command" id="mcp-config" tabindex="0" aria-label="MCP client settings"><code>{
+  "mcpServers": {
+    "mowa": {
+      "command": "npx",
+      "args": [
+        "-y", "@mowaos/mcp",
+        "serve", "--example"
+      ]
+    }
+  }
+}</code></pre>
+      <p><a href="https://github.com/mowaos/mowa-kernel/blob/main/packages/mcp/README.md">Write your own flow and connect an agent</a></p>
+
+      <div class="pair">
+        <div>
+          <h3>LangChain</h3>
+          <p>For agents made with <code>create_agent</code>.</p>
+          <pre class="command" tabindex="0" aria-label="Install command for LangChain"><code>pip install mowa-langchain</code></pre>
+          <p><a href="https://github.com/mowaos/mowa-adapters/blob/main/python/langchain/README.md#quickstart">LangChain quickstart</a></p>
+        </div>
+        <div>
+          <h3>LangGraph</h3>
+          <p>For graphs you build yourself.</p>
+          <pre class="command" tabindex="0" aria-label="Install command for LangGraph"><code>pip install mowa-langgraph</code></pre>
+          <p><a href="https://github.com/mowaos/mowa-adapters/blob/main/python/langgraph/README.md#quickstart">LangGraph quickstart</a></p>
+        </div>
+      </div>
+      <p class="note">The LangChain and LangGraph adapters are alpha. They need Python 3.11 or later and a MO·WA host, which you can run on your own computer. The quickstarts show how.</p>
+    </div>
+  </section>
+
+  <section id="verify" aria-labelledby="h-verify">
+    <div class="wrap">
+      <h2 id="h-verify">Check the record yourself</h2>
+      <p>Download a bundle from any demo, or use the one the command above leaves on your computer. The check runs offline once the package is installed.</p>
+      <pre class="command" tabindex="0" aria-label="Verify command"><code>npx @mowaos/verify bundle.json</code></pre>
+      <div class="table" tabindex="0" role="region" aria-label="What each check needs">
+        <table>
+          <thead><tr><th scope="col">Question</th><th scope="col">What it takes to answer</th></tr></thead>
+          <tbody>
+            <tr><td>Was the record changed, and does each decision follow from its inputs?</td><td>The bundle alone</td></tr>
+            <tr><td>Who acted?</td><td><a href="https://github.com/mowaos/mowa-kernel/blob/main/docs/person-signatures.md">Signed steps</a>, and the public keys of people you trust</td></tr>
+            <tr><td>Is the history complete, up to a point in time?</td><td>An <a href="https://github.com/mowaos/mowa-kernel/blob/main/docs/anchoring.md">anchor</a> from an issuer whose key you trust</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A bundle alone can’t show that someone didn’t rewrite the whole history. And a PASS never proves that the facts were true, only what was decided from them.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-know">
+    <div class="wrap">
+      <h2 id="h-know">Good to know</h2>
+      <p>MO·WA OS is not at version 1.0 yet, so formats may still change between minor versions. Every change is in the changelog.</p>
+      <ul class="links">
+        <li><a href="https://github.com/mowaos/mowa-kernel/blob/main/docs/flow-spec.md">Flow specification</a></li>
+        <li><a href="https://github.com/mowaos/mowa-kernel/blob/main/docs/hashing-spec.md">Hashing specification</a></li>
+        <li><a href="https://github.com/mowaos/mowa-kernel/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/mowaos/mowa-kernel/blob/main/SECURITY.md">Report a security problem</a></li>
+        <li><a href="https://github.com/mowaos/mowa-adapters">Adapters on GitHub</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Bruce Gardiner (ScrAtcH). MO·WA OS™. The kernel and adapters are licensed under Apache-2.0. The licence does not cover the name.</p>
+    <p class="foot-links">
+      <a href="mailto:hello@mowaos.com">hello@mowaos.com</a>
+      <a href="https://github.com/mowaos/mowa-kernel/blob/main/LICENSE">Licence</a>
+      <a href="https://github.com/mowaos/mowa-kernel/blob/main/TRADEMARKS.md">Trademarks</a>
+      <a href="legal.html">Legal and privacy</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>
