@@ -31,7 +31,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.6 var(--sans); }
 .wrap { max-width: 56rem; margin: 0 auto; padding: 0 1.5rem; }
 a { color: var(--link); text-underline-offset: 0.18em; }
-a:focus-visible, pre:focus-visible, .table:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, pre:focus-visible, .table:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 p { margin: 0 0 1rem; max-width: 42rem; }
 h1, h2, h3 { line-height: 1.2; letter-spacing: -0.015em; }
 h2 { margin: 0 0 0.75rem; font-size: 1.625rem; }
@@ -62,6 +62,11 @@ pre { margin: 1rem 0; padding: 1rem 1.25rem; overflow-x: auto; border-radius: 6p
 code { font-family: var(--mono); font-size: 0.94em; }
 pre code { font-size: 1em; }
 .command { border: 1px solid var(--line); background: var(--panel); }
+.copy-box { position: relative; margin: 1rem 0; }
+.copy-box pre { margin: 0; padding-right: 6.5rem; }
+.copy { position: absolute; top: 0.6rem; right: 0.6rem; min-height: 2.25rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--ink-soft); font: 600 0.875rem/1 var(--sans); cursor: pointer; }
+.copy:hover { border-color: var(--ink-soft); color: var(--ink); }
+.hidden-status { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 .output { background: var(--code-page); color: var(--code-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
 .note { color: var(--ink-soft); font-size: 1rem; }
 

@@ -1,6 +1,6 @@
 # mowaos.com
 
-The public website of [MO·WA OS](https://github.com/mowaos/mowa-kernel). Plain HTML and CSS, with no build step, scripts, cookies or outside resources.
+The public website of [MO·WA OS](https://github.com/mowaos/mowa-kernel). Plain HTML and CSS, with no build step, cookies or outside resources. One small script, `copy.js`, adds the Copy buttons; the page works without it.
 
 Preview it: `python3 -m http.server 8123 --bind 127.0.0.1`, then open <http://127.0.0.1:8123/>.
 

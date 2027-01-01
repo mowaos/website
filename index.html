@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>MO·WA OS: a workflow kernel for AI agents</title>
@@ -14,6 +14,7 @@
 <link rel="canonical" href="https://mowaos.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script src="copy.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,7 +56,7 @@ kernel  refused UNAUTHORIZED: an agent can propose, never approve.
 person  approves and confirms the tool call; receipt …
 …
 audit   PASS: 5 steps replayed on the kernel, every hash recomputed independently …
-audit   edit one fact in the file (step 1: budget FAIL → PASS): FAIL at step 1, 5 mismatch(es)</code></pre>
+audit   edit one fact in the file (step 1: budget FAIL → PASS): FAIL at step 1 …</code></pre>
       <p class="note">Output shortened. Needs Node 22.13 or later. No account or setup.</p>
     </div>
   </section>
